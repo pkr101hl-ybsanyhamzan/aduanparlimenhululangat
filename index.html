@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Complaint — Selamat Datang</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface-container-lowest flex flex-col justify-between overflow-hidden shadow-sm">
+    <!-- Orange Wave Header with Official Logos -->
+    <header class="relative bg-light-primary-container pt-gutter-md pb-gutter-lg px-gutter-md text-center rounded-b-xl flex flex-col items-center gap-gutter-sm">
+      <div class="w-full bg-light-surface-container-lowest rounded-lg px-gutter-sm py-gutter-xs grid grid-cols-4 items-center gap-gutter-xs shadow-sm">
+        <div class="h-9 flex items-center justify-center overflow-hidden">
+          <img src="./images/logo-jata.png" alt="Jata Negara" class="h-8 w-full object-contain">
+        </div>
+        <div class="h-9 flex items-center justify-center overflow-hidden">
+          <img src="./images/logo-madani.png" alt="Malaysia Madani" class="h-9 w-full object-contain scale-[1.2]">
+        </div>
+        <div class="h-9 flex items-center justify-center overflow-hidden">
+          <img src="./images/logo-ph.png" alt="Pakatan Harapan" class="h-7 w-full object-contain">
+        </div>
+        <div class="h-9 flex items-center justify-center overflow-hidden">
+          <img src="./images/logo-amanah.png" alt="Amanah" class="h-8 w-full object-contain">
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[26px] text-light-on-primary-container" aria-hidden="true">campaign</span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-primary-container tracking-tight">E-Complaint</h1>
+      </div>
+      <p class="font-label text-label-sm text-light-on-primary-container">Pejabat Pusat Khidmat Rakyat Parlimen Hulu Langat</p>
+    </header>
+
+    <!-- Center Illustration, YB Portrait & Value Proposition -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-lg py-gutter-md text-center gap-gutter-md">
+      <div class="w-40 h-48 rounded-xl overflow-hidden bg-light-surface-container-low flex items-center justify-center shadow-sm">
+        <img src="./images/yb-ilustrasi.jpg" alt="Ilustrasi YB Mohd Sany bin Hamzan" class="w-full h-full object-cover object-top">
+      </div>
+
+      <!-- YB Mohd Sany bin Hamzan Card -->
+      <div class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center gap-gutter-sm text-left">
+        <img src="./images/yb-profil.jpg" alt="YB Mohd Sany bin Hamzan" class="w-14 h-14 rounded-full object-cover object-top border-2 border-light-primary shrink-0">
+        <div class="min-w-0">
+          <p class="font-headline text-title-md text-light-on-surface">YB Mohd Sany bin Hamzan</p>
+          <p class="font-label text-label-sm text-light-primary">Ahli Parlimen Hulu Langat</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs max-w-[310px]">
+        <h2 class="font-headline text-headline-md text-light-on-surface text-balance">
+          Portal Aduan Awam Masyarakat
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Sila buat laporan aduan kawasan Parlimen Hulu Langat terus ke pangkalan data Spreadsheet rasmi.
+        </p>
+      </div>
+    </main>
+
+    <!-- Bottom Action Area -->
+    <footer class="px-gutter-lg pb-gutter-xl pt-gutter-sm flex flex-col items-center gap-gutter-md">
+      <a href="./beranda.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-headline text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+        <span>MASUK</span>
+      </a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Laporan Anda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface-container-low flex flex-col justify-between relative shadow-sm">
+    <!-- Top Contextual Header -->
+    <header class="px-gutter-md pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="./beranda.html" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface">Buat Laporan Anda</h1>
+      </div>
+
+      <span id="badge-rujukan" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary tabular-nums">HL-2026-0004</span>
+    </header>
+
+    <!-- Form Container -->
+    <main class="flex-1 px-gutter-md pb-gutter-xl">
+      <form id="complaint-form" class="rounded-xl bg-light-surface-container-lowest p-gutter-md shadow-sm border border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-label-sm text-light-on-surface-variant">Tarikh/Masa</span>
+            <input id="field-tarikh" name="tarikhMasa" type="text" required class="w-full px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-label-sm text-light-on-surface-variant">No. Rujukan</span>
+            <input id="field-rujukan" name="noRujukan" type="text" required class="w-full px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">Nama Pengadu</span>
+          <input id="field-nama" name="namaPengadu" type="text" required placeholder="Masukkan nama penuh anda" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">No. Telefon</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-variant material-symbols-outlined text-[18px]">call</span>
+            <input id="field-telefon" name="noTelefon" type="tel" inputmode="tel" required placeholder="012-3456789" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">Kawasan / DUN</span>
+          <select id="field-kawasan" name="kawasanDun" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Dusun Tua">Dusun Tua</option>
+            <option value="Semenyih">Semenyih</option>
+            <option value="Kajang">Kajang</option>
+            <option value="Hulu Langat">Hulu Langat</option>
+            <option value="Batu 14 / Pekan Hulu Langat">Batu 14 / Pekan Hulu Langat</option>
+            <option value="Beranang / Bandar Tasik Kesuma">Beranang / Bandar Tasik Kesuma</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">Lokasi Kejadian (Alamat Terperinci)</span>
+          <input id="field-lokasi" name="lokasiKejadian" type="text" required placeholder="Contoh: Jalan Hulu Langat Batu 14, Depan Masjid" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">Keterangan Aduan</span>
+          <textarea id="field-keterangan" name="keteranganAduan" rows="3" required placeholder="Taip butiran aduan anda di sini..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </label>
+
+        <!-- Lampiran Gambar -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-label-lg text-light-on-surface">Lampiran Gambar (Kamera / Galeri)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-primary cursor-pointer transition-colors duration-state-change hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+              <span>Kamera</span>
+              <input id="field-camera" type="file" accept="image/*" capture="environment" class="sr-only">
+            </label>
+            <label class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-low border border-light-outline-variant font-headline text-label-lg text-light-primary cursor-pointer transition-colors duration-state-change hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+              <span>Galeri</span>
+              <input id="field-gallery" type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+          <div id="photo-preview-wrap" class="mt-gutter-xs flex flex-col gap-gutter-xs" hidden>
+            <img id="photo-preview" src="" alt="Pratonton gambar aduan" class="w-full h-40 object-cover rounded-md border border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span id="photo-filename" class="font-label text-label-sm text-light-on-surface-variant truncate"></span>
+              <button id="btn-remove-photo" type="button" class="font-headline text-label-sm text-light-primary hover:underline">Buang Gambar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radio Privasi -->
+        <fieldset class="flex items-center justify-center gap-gutter-lg pt-gutter-xs">
+          <legend class="sr-only">Pilihan Privasi</legend>
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="radio" name="privasi" value="Anonim" checked class="text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Anonim</span>
+          </label>
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="radio" name="privasi" value="Rahasia" class="text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">Rahsia</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-headline text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+          <span>KIRIM ADUAN</span>
+        </button>
+      </form>
+
+      <!-- Success Feedback Banner -->
+      <div id="submit-feedback" class="mt-gutter-md rounded-lg bg-light-surface-container-lowest p-gutter-md border border-light-primary shadow-sm flex flex-col gap-gutter-sm" hidden>
+        <div class="flex items-center gap-gutter-sm text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+          <h2 class="font-headline text-title-md">Aduan Berjaya Direkodkan!</h2>
+        </div>
+        <p id="feedback-text" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <a href="./beranda.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-headline text-label-lg">Lihat di Beranda</a>
+      </div>
+    </main>
+
+    <!-- Bottom Decorative Wave -->
+    <div class="h-6 bg-light-primary-container rounded-t-xl" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const formattedDate = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    document.getElementById("field-tarikh").value = formattedDate;
+
+    let savedCount = 0;
+    try {
+      const existing = JSON.parse(localStorage.getItem("ecomplaint_reports") || "[]");
+      savedCount = existing.length;
+    } catch (e) {}
+
+    const nextRef = `HL-2026-${String(4 + savedCount).padStart(4, "0")}`;
+    document.getElementById("field-rujukan").value = nextRef;
+    document.getElementById("badge-rujukan").textContent = nextRef;
+
+    let selectedImageDataUrl = "";
+    let selectedImageName = "";
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      selectedImageName = file.name || "gambar-aduan.jpg";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        selectedImageDataUrl = ev.target.result || "";
+        document.getElementById("photo-preview").src = selectedImageDataUrl;
+        document.getElementById("photo-filename").textContent = selectedImageName;
+        document.getElementById("photo-preview-wrap").hidden = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("field-camera").addEventListener("change", handlePhotoSelect);
+    document.getElementById("field-gallery").addEventListener("change", handlePhotoSelect);
+    document.getElementById("btn-remove-photo").addEventListener("click", () => {
+      selectedImageDataUrl = "";
+      selectedImageName = "";
+      document.getElementById("field-camera").value = "";
+      document.getElementById("field-gallery").value = "";
+      document.getElementById("photo-preview").src = "";
+      document.getElementById("photo-preview-wrap").hidden = true;
+    });
+
+    document.getElementById("complaint-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const payload = {
+        tarikhMasa: document.getElementById("field-tarikh").value,
+        noRujukan: document.getElementById("field-rujukan").value,
+        namaPengadu: document.getElementById("field-nama").value,
+        noTelefon: document.getElementById("field-telefon").value,
+        kawasanDun: document.getElementById("field-kawasan").value,
+        lokasiKejadian: document.getElementById("field-lokasi").value,
+        keteranganAduan: document.getElementById("field-keterangan").value,
+        pautanGambar: selectedImageName || "[Tiada Lampiran]",
+        imageSrc: selectedImageDataUrl || "",
+        statusTindakan: "Baru Diterima",
+        catatanPegawai: "Menunggu semakan pasukan teknikal"
+      };
+
+      try {
+        const list = JSON.parse(localStorage.getItem("ecomplaint_reports") || "[]");
+        list.unshift(payload);
+        localStorage.setItem("ecomplaint_reports", JSON.stringify(list));
+      } catch (err) {}
+
+      document.getElementById("feedback-text").textContent = `${payload.noRujukan} (${payload.kawasanDun}) — Aduan anda telah berjaya dihantar dan direkodkan.`;
+      document.getElementById("submit-feedback").hidden = false;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

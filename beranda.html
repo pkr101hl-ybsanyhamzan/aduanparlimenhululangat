@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Senarai Aduan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface-container-low flex flex-col relative pb-24 shadow-sm">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-low px-gutter-md pt-gutter-md pb-gutter-xs">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="./index.html" aria-label="Kembali ke Selamat Datang" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Beranda</h1>
+        </div>
+
+        <button id="btn-toggle-search" type="button" aria-label="Cari aduan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </button>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="search-box" class="mt-gutter-sm" hidden>
+        <input id="search-input" type="search" placeholder="Cari No. Rujukan, kawasan, lokasi..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-gutter-sm">
+        <div role="tablist" aria-label="Kategori Beranda" class="grid grid-cols-2 border-b border-light-outline-variant">
+          <button role="tab" id="tab-berita" aria-selected="false" aria-controls="panel-berita" tabindex="-1" class="py-gutter-sm text-center font-headline text-label-lg text-light-on-surface-variant border-b-2 border-transparent transition-colors duration-state-change">
+            <span>Berita</span>
+          </button>
+          <button role="tab" id="tab-laporan" aria-selected="true" aria-controls="panel-laporan" tabindex="0" class="py-gutter-sm text-center font-headline text-label-lg text-light-primary border-b-2 border-light-primary transition-colors duration-state-change">
+            <span>Laporan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Feed Content -->
+    <main class="flex-1 px-gutter-md pt-gutter-md">
+      <!-- Tab Panel: Laporan -->
+      <section role="tabpanel" id="panel-laporan" aria-labelledby="tab-laporan" class="flex flex-col gap-gutter-md">
+        <!-- Official YB & Logos Banner -->
+        <div class="rounded-lg bg-light-surface-container-lowest p-gutter-sm border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="./images/yb-profil.jpg" alt="YB Mohd Sany bin Hamzan" class="w-12 h-12 rounded-full object-cover object-top border-2 border-light-primary shrink-0">
+            <div class="min-w-0">
+              <p class="font-headline text-label-lg text-light-on-surface">YB Mohd Sany bin Hamzan</p>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Pusat Khidmat Rakyat Parlimen Hulu Langat</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant items-center">
+            <div class="h-7 flex items-center justify-center overflow-hidden">
+              <img src="./images/logo-jata.png" alt="Jata Negara" class="h-6 w-full object-contain">
+            </div>
+            <div class="h-7 flex items-center justify-center overflow-hidden">
+              <img src="./images/logo-madani.png" alt="Malaysia Madani" class="h-7 w-full object-contain scale-[1.2]">
+            </div>
+            <div class="h-7 flex items-center justify-center overflow-hidden">
+              <img src="./images/logo-ph.png" alt="Pakatan Harapan" class="h-5 w-full object-contain">
+            </div>
+            <div class="h-7 flex items-center justify-center overflow-hidden">
+              <img src="./images/logo-amanah.png" alt="Amanah" class="h-7 w-full object-contain">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">
+            Senarai Aduan Awam • <span id="report-count" class="tabular-nums font-semibold">3</span> rekod
+          </span>
+          <label class="sr-only" for="filter-dun">Tapis Kawasan DUN</label>
+          <select id="filter-dun" aria-label="Tapis Kawasan DUN" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Semua">Semua Kawasan</option>
+            <option value="Dusun Tua">Dusun Tua</option>
+            <option value="Semenyih">Semenyih</option>
+            <option value="Kajang">Kajang</option>
+            <option value="Hulu Langat">Hulu Langat</option>
+            <option value="Batu 14 / Pekan Hulu Langat">Batu 14 / Pekan Hulu Langat</option>
+            <option value="Beranang / Bandar Tasik Kesuma">Beranang / Bandar Tasik Kesuma</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+
+        <!-- Status Filter Chips -->
+        <div id="status-filters" role="group" aria-label="Tapis mengikut status" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <button type="button" data-status="Semua" aria-pressed="true" class="status-chip shrink-0 px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Semua</button>
+          <button type="button" data-status="Baru Diterima" aria-pressed="false" class="status-chip shrink-0 px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container whitespace-nowrap">Baru Diterima</button>
+          <button type="button" data-status="Dalam Tindakan" aria-pressed="false" class="status-chip shrink-0 px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container whitespace-nowrap">Dalam Tindakan</button>
+          <button type="button" data-status="Selesai" aria-pressed="false" class="status-chip shrink-0 px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container whitespace-nowrap">Selesai</button>
+        </div>
+
+        <div id="reports-container" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Tab Panel: Berita -->
+      <section role="tabpanel" id="panel-berita" aria-labelledby="tab-berita" class="flex flex-col gap-gutter-md" hidden>
+        <article class="rounded-lg bg-light-surface-container-lowest p-gutter-md shadow-sm border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-headline text-label-sm">Notis Teknikal</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">30/12/2026</span>
+          </div>
+          <h2 class="font-headline text-title-md text-light-on-surface">Penyelenggaraan Lampu Jalan DUN Dusun Tua</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Pasukan teknikal sedang menjalankan semakan berkala di sepanjang Jalan Hulu Langat Batu 14 hingga Batu 18 minggu ini.
+          </p>
+        </article>
+
+        <article class="rounded-lg bg-light-surface-container-lowest p-gutter-md shadow-sm border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-light-on-surface">Alamat Pejabat Pusat Khidmat</h2>
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+              <p class="font-headline text-label-lg text-light-primary">Pejabat Semenyih</p>
+              <p class="font-body text-body-md text-light-on-surface">
+                No 13-1, Jalan TPS 1/3, Taman Pelangi Semenyih, 43500 Semenyih
+              </p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs tabular-nums">
+                03-8724 5580 / 012-563 3866
+              </p>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+              <p class="font-headline text-label-lg text-light-primary">Pejabat Dusun Tua</p>
+              <p class="font-body text-body-md text-light-on-surface">
+                No 65-1, Jalan Legenda Suria 1, Taman Legenda Suria, 43100 Hulu Langat
+              </p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant mt-gutter-xs tabular-nums">
+                03-8724 5580 / 010-878 0857
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">FB: Sany Hamzan</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">TikTok: Mohd Sany Hamzan</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-label text-label-sm">X: @MohdSanyHamzan</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-end justify-center p-gutter-md" hidden>
+      <div class="w-full max-w-[390px] rounded-xl bg-light-surface-container-lowest p-gutter-lg shadow-lg flex flex-col gap-gutter-sm max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <p id="modal-rujukan" class="font-mono text-mono-sm text-light-primary">HL-2026-0001</p>
+            <h2 id="modal-kawasan" class="font-headline text-headline-md text-light-on-surface">Dusun Tua</h2>
+          </div>
+          <button id="btn-close-modal" type="button" aria-label="Tutup butiran" class="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="modal-image-wrap" hidden>
+          <img id="modal-image" src="" alt="Lampiran gambar aduan" class="w-full h-44 object-cover rounded-md border border-light-outline-variant">
+        </div>
+
+        <dl class="grid grid-cols-1 gap-gutter-sm text-body-md">
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant">Tarikh/Masa</dt>
+            <dd id="modal-tarikh" class="font-mono text-mono-sm text-light-on-surface tabular-nums"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant">Lokasi Kejadian (Alamat Terperinci)</dt>
+            <dd id="modal-lokasi" class="font-body text-body-md text-light-on-surface"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant">Keterangan Aduan</dt>
+            <dd id="modal-keterangan" class="font-body text-body-md text-light-on-surface"></dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-sm text-light-on-surface-variant">Status Tindakan</dt>
+            <dd id="modal-status" class="font-headline text-label-lg text-light-primary"></dd>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-low">
+            <dt class="font-label text-label-sm text-light-on-surface-variant">Catatan Pegawai</dt>
+            <dd id="modal-catatan" class="font-body text-body-md text-light-on-surface mt-gutter-xs"></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-primary-container text-light-on-primary-container px-gutter-lg py-gutter-sm rounded-t-xl shadow-md">
+      <div class="grid grid-cols-5 items-center text-center relative">
+        <a href="./beranda.html" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm">Beranda</span>
+        </a>
+        <a href="./beranda.html" class="flex flex-col items-center justify-center py-gutter-xs text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm">Statistik</span>
+        </a>
+        <div class="flex justify-center">
+          <a href="./buat-laporan.html" aria-label="Buat Laporan Baru" class="-mt-8 w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center border-4 border-light-surface-container-low transition-transform duration-state-change hover:scale-105">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+          </a>
+        </div>
+        <a href="./profile.html" class="flex flex-col items-center justify-center py-gutter-xs text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm">Profil</span>
+        </a>
+        <a href="./profile.html" class="flex flex-col items-center justify-center py-gutter-xs text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">location_on</span>
+          <span class="font-label text-label-sm">Pejabat</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const INITIAL_REPORTS = [
+      {
+        tarikhMasa: "30/12/2026 09:00",
+        noRujukan: "HL-2026-0001",
+        kawasanDun: "Dusun Tua",
+        lokasiKejadian: "Jalan Hulu Langat Batu 14, Depan Masjid",
+        keteranganAduan: "Lampu jalan rosak sejak 3 hari lepas",
+        imageSrc: "",
+        statusTindakan: "Baru Diterima",
+        catatanPegawai: "Menunggu semakan pasukan teknikal"
+      },
+      {
+        tarikhMasa: "30/12/2026 11:20",
+        noRujukan: "HL-2026-0002",
+        kawasanDun: "Semenyih",
+        lokasiKejadian: "Jalan Semenyih KM 4, Berhampiran Sekolah",
+        keteranganAduan: "Jalan berlubang dan membahayakan penunggang motosikal pada waktu hujan",
+        imageSrc: "",
+        statusTindakan: "Dalam Tindakan",
+        catatanPegawai: "Kontraktor JKR telah dimaklumkan untuk tampalan segera"
+      },
+      {
+        tarikhMasa: "29/12/2026 16:45",
+        noRujukan: "HL-2026-0003",
+        kawasanDun: "Kajang",
+        lokasiKejadian: "Taman Kajang Utama, Lorong 3",
+        keteranganAduan: "Lampu taman padam sepenuhnya di kawasan laluan pejalan kaki",
+        imageSrc: "",
+        statusTindakan: "Selesai",
+        catatanPegawai: "Mentol dan fius utama telah diganti pada 30/12/2026"
+      }
+    ];
+
+    function loadReports() {
+      let saved = [];
+      try {
+        const raw = localStorage.getItem("ecomplaint_reports");
+        if (raw) saved = JSON.parse(raw);
+      } catch (e) {}
+      return [...saved, ...INITIAL_REPORTS];
+    }
+
+    let activeStatus = "Semua";
+    let activeDun = "Semua";
+    let searchQuery = "";
+
+    function renderReports() {
+      const container = document.getElementById("reports-container");
+      const countEl = document.getElementById("report-count");
+      const q = searchQuery.trim().toLowerCase();
+      const items = loadReports().filter((r) => {
+        const matchesStatus = activeStatus === "Semua" || r.statusTindakan === activeStatus;
+        if (!matchesStatus) return false;
+        const matchesDun = activeDun === "Semua" || r.kawasanDun === activeDun;
+        if (!matchesDun) return false;
+        if (!q) return true;
+        return [r.noRujukan, r.kawasanDun, r.lokasiKejadian, r.keteranganAduan, r.statusTindakan]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+      });
+
+      countEl.textContent = items.length;
+      container.innerHTML = "";
+
+      if (items.length === 0) {
+        container.innerHTML = '<div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg text-center border border-light-outline-variant"><p class="font-body text-body-md text-light-on-surface-variant">Tiada aduan sepadan ditemui.</p></div>';
+        return;
+      }
+
+      items.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "rounded-lg bg-light-surface-container-lowest shadow-sm border border-light-outline-variant overflow-hidden";
+
+        const imgHtml = item.imageSrc
+          ? `<div class="px-gutter-md"><img src="${item.imageSrc}" alt="${item.keteranganAduan}" onerror="this.parentElement.style.display='none'" class="w-full h-40 object-cover rounded-md"></div>`
+          : "";
+
+        article.innerHTML = `
+          <header class="flex items-center justify-between px-gutter-md py-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+              </div>
+              <div>
+                <h3 class="font-mono text-title-md text-light-on-surface tabular-nums">${item.noRujukan}</h3>
+                <p class="font-label text-label-sm text-light-on-surface-variant">${item.kawasanDun}</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.tarikhMasa.split(" ")[0]}</span>
+          </header>
+          ${imgHtml}
+          <div class="px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-light-on-surface">${item.keteranganAduan}</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant">${item.lokasiKejadian}</p>
+          </div>
+          <footer class="flex items-center justify-between px-gutter-md py-gutter-sm bg-light-primary-container text-light-on-primary-container">
+            <span class="font-headline text-label-lg">Status : ${item.statusTindakan}</span>
+            <button type="button" class="btn-baca inline-flex items-center gap-gutter-xs font-headline text-label-lg hover:underline">
+              <span>Baca</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </footer>
+        `;
+
+        article.querySelector(".btn-baca").addEventListener("click", () => openModal(item));
+        container.appendChild(article);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modal-rujukan").textContent = item.noRujukan;
+      document.getElementById("modal-kawasan").textContent = item.kawasanDun;
+      document.getElementById("modal-tarikh").textContent = item.tarikhMasa;
+      document.getElementById("modal-lokasi").textContent = item.lokasiKejadian;
+      document.getElementById("modal-keterangan").textContent = item.keteranganAduan;
+      document.getElementById("modal-status").textContent = item.statusTindakan;
+      document.getElementById("modal-catatan").textContent = item.catatanPegawai || "-";
+      const imgWrap = document.getElementById("modal-image-wrap");
+      const imgEl = document.getElementById("modal-image");
+      if (item.imageSrc) {
+        imgEl.src = item.imageSrc;
+        imgWrap.hidden = false;
+      } else {
+        imgEl.src = "";
+        imgWrap.hidden = true;
+      }
+      document.getElementById("detail-modal").hidden = false;
+    }
+
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      document.getElementById("detail-modal").hidden = true;
+    });
+
+    document.getElementById("btn-toggle-search").addEventListener("click", () => {
+      const box = document.getElementById("search-box");
+      box.hidden = !box.hidden;
+      if (!box.hidden) document.getElementById("search-input").focus();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderReports();
+    });
+
+    document.querySelectorAll(".status-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        activeStatus = chip.dataset.status || "Semua";
+        document.querySelectorAll(".status-chip").forEach((btn) => {
+          const isActive = btn === chip;
+          btn.setAttribute("aria-pressed", String(isActive));
+          btn.classList.toggle("bg-light-primary", isActive);
+          btn.classList.toggle("text-light-on-primary", isActive);
+          btn.classList.toggle("bg-light-surface-container-lowest", !isActive);
+          btn.classList.toggle("text-light-on-surface", !isActive);
+          btn.classList.toggle("border", !isActive);
+          btn.classList.toggle("border-light-outline-variant", !isActive);
+          btn.classList.toggle("hover:bg-light-surface-container", !isActive);
+        });
+        renderReports();
+      });
+    });
+
+    document.getElementById("filter-dun").addEventListener("change", (e) => {
+      activeDun = e.target.value || "Semua";
+      renderReports();
+    });
+
+    const tabBerita = document.getElementById("tab-berita");
+    const tabLaporan = document.getElementById("tab-laporan");
+    const panelBerita = document.getElementById("panel-berita");
+    const panelLaporan = document.getElementById("panel-laporan");
+
+    function selectTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+      activeTab.setAttribute("aria-selected", "true");
+      activeTab.classList.add("text-light-primary", "border-light-primary");
+      activeTab.classList.remove("text-light-on-surface-variant", "border-transparent");
+      inactiveTab.setAttribute("aria-selected", "false");
+      inactiveTab.classList.remove("text-light-primary", "border-light-primary");
+      inactiveTab.classList.add("text-light-on-surface-variant", "border-transparent");
+      activePanel.hidden = false;
+      inactivePanel.hidden = true;
+    }
+
+    tabBerita.addEventListener("click", () => selectTab(tabBerita, tabLaporan, panelBerita, panelLaporan));
+    tabLaporan.addEventListener("click", () => selectTab(tabLaporan, tabBerita, panelLaporan, panelBerita));
+
+    renderReports();
+  </script>
+</body>
+</html>
